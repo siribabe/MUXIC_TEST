@@ -1,0 +1,47 @@
+{
+  "name": "Ticket",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "关联的活动ID"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "购票用户ID"
+    },
+    "seat_number": {
+      "type": "string",
+      "description": "座位号"
+    },
+    "purchase_price": {
+      "type": "number",
+      "description": "购票价格"
+    },
+    "qr_code": {
+      "type": "string",
+      "description": "票券二维码内容"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "used",
+        "cancelled"
+      ],
+      "default": "active",
+      "description": "票券状态"
+    },
+    "purchase_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "购票时间"
+    }
+  },
+  "required": [
+    "event_id",
+    "user_id",
+    "seat_number",
+    "purchase_price"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "name": "Event",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "活动标题"
+    },
+    "description": {
+      "type": "string",
+      "description": "活动描述"
+    },
+    "venue": {
+      "type": "string",
+      "description": "活动地点"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "活动日期时间"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "活动海报图片URL"
+    },
+    "price": {
+      "type": "number",
+      "description": "票价"
+    },
+    "total_seats": {
+      "type": "number",
+      "description": "总座位数"
+    },
+    "available_seats": {
+      "type": "number",
+      "description": "可用座位数"
+    },
+    "seat_layout": {
+      "type": "object",
+      "description": "座位布局配置",
+      "properties": {
+        "rows": {
+          "type": "number",
+          "description": "行数"
+        },
+        "seats_per_row": {
+          "type": "number",
+          "description": "每行座位数"
+        },
+        "blocked_seats": {
+          "type": "array",
+          "description": "不可用座位列表",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "upcoming",
+        "on_sale",
+        "sold_out",
+        "cancelled"
+      ],
+      "default": "on_sale",
+      "description": "活动状态"
+    }
+  },
+  "required": [
+    "title",
+    "venue",
+    "date",
+    "price"
+  ]
+
+}
